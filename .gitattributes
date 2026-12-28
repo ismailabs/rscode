@@ -1,0 +1,5 @@
+assets/letterpress-vscode.svg binary
+*.png binary
+*.ico binary
+*.sh text eol=lf
+*.py text eol=lf
