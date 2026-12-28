@@ -7,6 +7,7 @@ This repository packages a Windows x64 custom-branded build of **RSCode** (`roka
 ## Architecture Notes
 
 - **RSCode is a Rust + GPUI native binary**, not Electron (`vendor\gpui-fast\crates\gpui` is compiled into `rscode.exe`), bundled with `bun.exe` and `resources/app/`.
+- **`upstream-source/` holds the unmodified upstream Rust workspace** (`native/` from `rokartur/rscode` tag `v1.151.0.6`, commit `408c9e284dbfa3ce12127391db5fb3cbb55e3b5d`). Keep `upstream-source/` untouched by branding/installer scripts and do not mark `upstream-source/crates/**` as vendored so GitHub Linguist accurately detects Rust.
 - **Do not commit large binaries (`>100 MB`) to Git.** Both `rscode.exe` (`~120 MB`) and `bun.exe` (`~110 MB`) exceed GitHub's `100 MB` file limit. Full Windows installers (`dist/rscode.exe`) are distributed via **GitHub Releases**.
 - Exclude machine-specific Inno Setup uninstaller files (`unins000.exe`, `unins000.dat`) and backup files (`*.bak`) when staging files into `scripts/rscode-installer.iss`.
 

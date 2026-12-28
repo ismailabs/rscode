@@ -51,10 +51,12 @@ python scripts/apply-orange-logo.py --target "$env:LOCALAPPDATA\Programs\RSCode"
 | `scripts/apply-orange-logo.py` | Patches or audits all 4 icon/favicon targets on Windows |
 | `scripts/rscode-installer.iss` | Inno Setup 6 script that builds the single-file `rscode.exe` Windows installer |
 | `scripts/build-installer.ps1` | Verifies orange icon patches and compiles `dist/rscode.exe` |
+| `upstream-source/` | Genuine unmodified upstream Rust workspace (`native/`) from `rokartur/rscode` (`v1.151.0.6`, commit `408c9e284dbfa3ce12127391db5fb3cbb55e3b5d`) |
 
 ---
 
-## Upstream Credit & License
+## Upstream Source & Attribution
 
+- **Genuine Rust Source:** Included verbatim in [`upstream-source/`](upstream-source/README.md) from **[rokartur/rscode](https://github.com/rokartur/rscode)** at tag **`v1.151.0.6`** (`408c9e284dbfa3ce12127391db5fb3cbb55e3b5d`), matching the distributed `rscode.exe` version.
 - **Upstream Project:** [rokartur/rscode](https://github.com/rokartur/rscode) ([https://rscode.app/](https://rscode.app/)) by Artur Rok — licensed under the **Apache License 2.0** ([LICENSE.txt](LICENSE.txt)).
 - **Derived From:** Visual Studio Code by Microsoft Corporation — MIT License ([NOTICE.txt](NOTICE.txt), [ThirdPartyNotices.txt](ThirdPartyNotices.txt)).
