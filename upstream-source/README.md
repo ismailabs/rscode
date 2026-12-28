@@ -5,6 +5,7 @@ This directory contains the **genuine, unmodified upstream Rust workspace** (`na
 - **Upstream Repository:** `https://github.com/rokartur/rscode`
 - **Tag:** `v1.151.0.6`
 - **Commit SHA:** `408c9e284dbfa3ce12127391db5fb3cbb55e3b5d`
+- **Rust Toolchain:** `1.100.0` (pinned in `rust-toolchain.toml`, Rust 2024 edition)
 
 ## Licensing & Attribution
 
