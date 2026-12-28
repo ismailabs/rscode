@@ -1,9 +1,8 @@
 # RSCode — Custom Orange VS Code Edition (Windows x64)
 
-A custom Windows distribution of **[RSCode](https://github.com/rokartur/rscode)** ([rscode.app](https://rscode.app/)) — *Visual Studio Code, rebuilt in Rust* — repackaged with the **original VS Code ribbon logo in orange** (`#C2410C` / `#EA580C` / `#FF8A4C`) across the entire Windows experience:
+A custom Windows distribution of **[RSCode](https://github.com/rokartur/rscode)** ([rscode.app](https://rscode.app/)) — *Visual Studio Code, rebuilt in Rust* — packaged as a single Windows installer **`rscode.exe`** with the **original VS Code ribbon logo in orange** (`#C2410C` / `#EA580C` / `#FF8A4C`) applied across the entire experience:
 
-- **Windows Executable & Taskbar Icon** (`RT_ICON` / `RT_GROUP_ICON` in `rscode.exe`, `16×16` through `256×256`)
-- **Desktop & Start Menu Shortcut Icons**
+- **Installer, Desktop, Start Menu & Taskbar Icon** (`RT_ICON` / `RT_GROUP_ICON`, `16×16` through `256×256`)
 - **Titlebar App Icon** (embedded `512×512` PNG inside `rscode.exe`)
 - **Empty-Editor Watermark / Letterpress** (embedded `rscode-letterpress` SVG inside `rscode.exe`)
 - **Workbench Icon / Favicon SVG** (`resources/app/src/vs/workbench/browser/media/code-icon.svg`)
@@ -20,27 +19,22 @@ A custom Windows distribution of **[RSCode](https://github.com/rokartur/rscode)*
 
 ## Download for Windows (x64)
 
-> **Why Releases instead of cloning?** `rscode.exe` (`119.9 MB`) and `bun.exe` (`110.0 MB`) exceed GitHub's `100 MB` regular Git file limit, and downloading via GitHub's *"Download ZIP"* button would not include large LFS binaries. Ready-to-run Windows builds are published under **GitHub Releases**.
+> **Why Releases?** Both the installer (`rscode.exe`) and the bundled `bun.exe` runtime exceed GitHub's `100 MB` regular Git file limit, so the ready-to-install Windows executable is hosted directly under **GitHub Releases**.
 
-1. Go to **[Releases](https://github.com/ismailabs/rscode/releases)** and download **`RSCode-1.151.0.6-orange-win32-x64.zip`**.
-2. Extract the archive anywhere on your Windows PC (for example `C:\Users\<You>\AppData\Local\Programs\RSCode` or `C:\Tools\RSCode`).
-3. Run **`rscode.exe`**.
-4. *(Optional)* Create Desktop and Start Menu shortcuts from the extracted folder:
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\create-shortcuts.ps1
-   ```
+1. Download **`rscode.exe`** directly from **[Latest Release](https://github.com/ismailabs/rscode/releases/latest/download/rscode.exe)** (or browse **[Releases](https://github.com/ismailabs/rscode/releases)**).
+2. Double-click **`rscode.exe`** to install RSCode for your Windows user (`%LOCALAPPDATA%\Programs\RSCode` — no Administrator prompt required), create Desktop & Start Menu shortcuts, and add `rscode` to your `PATH`.
 
 ---
 
 ## Re-applying the Orange Logo to an Existing or Updated RSCode Install
 
-If you install an upstream update from [rokartur/rscode](https://github.com/rokartur/rscode/releases), you can re-apply all four logo/favicon patches in place (requires Python 3 and `Pillow`):
+If you update RSCode from upstream [rokartur/rscode](https://github.com/rokartur/rscode/releases), you can re-apply all four logo/favicon patches in place (requires Python 3 and `Pillow`):
 
 ```powershell
 # Check current installation status without modifying files
 python scripts/apply-orange-logo.py --check
 
-# Apply all orange VS Code icon/favicon patches (make sure RSCode is closed first)
+# Apply all orange VS Code icon/favicon patches (close RSCode first)
 python scripts/apply-orange-logo.py --target "$env:LOCALAPPDATA\Programs\RSCode"
 ```
 
@@ -55,8 +49,8 @@ python scripts/apply-orange-logo.py --target "$env:LOCALAPPDATA\Programs\RSCode"
 | `assets/letterpress-vscode.svg` | `680×680` VS Code silhouette padded to `504` bytes for the empty-editor watermark |
 | `assets/vscode-orange.svg` | Tight `128×128` orange VS Code SVG for `code-icon.svg` |
 | `scripts/apply-orange-logo.py` | Patches or audits all 4 icon/favicon targets on Windows |
-| `scripts/build-portable-zip.ps1` | Builds a clean portable `.zip` for GitHub Releases (`unins000.*` excluded) |
-| `scripts/create-shortcuts.ps1` | Helper script to create Desktop & Start Menu shortcuts |
+| `scripts/rscode-installer.iss` | Inno Setup 6 script that builds the single-file `rscode.exe` Windows installer |
+| `scripts/build-installer.ps1` | Verifies orange icon patches and compiles `dist/rscode.exe` |
 
 ---
 

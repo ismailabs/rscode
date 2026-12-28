@@ -1,14 +1,14 @@
 # AGENTS.md — Guidance for AI Coding Agents
 
-This repository packages a Windows x64 custom-branded build of **RSCode** (`rokartur/rscode`, [rscode.app](https://rscode.app/)) using the **orange VS Code ribbon logo** (`#C2410C`, `#EA580C`, `#FF8A4C`).
+This repository packages a Windows x64 custom-branded build of **RSCode** (`rokartur/rscode`, [rscode.app](https://rscode.app/)) as a single-file Inno Setup installer (`rscode.exe`) using the **orange VS Code ribbon logo** (`#C2410C`, `#EA580C`, `#FF8A4C`).
 
 ---
 
 ## Architecture Notes
 
 - **RSCode is a Rust + GPUI native binary**, not Electron (`vendor\gpui-fast\crates\gpui` is compiled into `rscode.exe`), bundled with `bun.exe` and `resources/app/`.
-- **Do not commit large binaries (`>100 MB`) to Git.** `rscode.exe` (`~120 MB`) and `bun.exe` (`~110 MB`) exceed GitHub's `100 MB` file limit. Full Windows builds are distributed via **GitHub Releases** (`RSCode-<version>-orange-win32-x64.zip`).
-- Exclude machine-specific Inno Setup uninstaller files (`unins000.exe`, `unins000.dat`) and backup files (`*.bak`) when packaging portable archives.
+- **Do not commit large binaries (`>100 MB`) to Git.** Both `rscode.exe` (`~120 MB`) and `bun.exe` (`~110 MB`) exceed GitHub's `100 MB` file limit. Full Windows installers (`dist/rscode.exe`) are distributed via **GitHub Releases**.
+- Exclude machine-specific Inno Setup uninstaller files (`unins000.exe`, `unins000.dat`) and backup files (`*.bak`) when staging files into `scripts/rscode-installer.iss`.
 
 ---
 
@@ -45,10 +45,11 @@ python scripts/apply-orange-logo.py --check --target "$env:LOCALAPPDATA\Programs
    ```
 3. Refresh Windows Explorer icon cache if needed (`ie4uinit.exe -ClearIconCache; ie4uinit.exe -show`).
 
-### Build & Publish a New Portable Windows Release
+### Build & Publish a New Windows Installer Release (`rscode.exe`)
+Requires Inno Setup 6 (`winget install --id JRSoftware.InnoSetup -e`).
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/build-portable-zip.ps1
-gh release create "v<version>-orange" "dist\RSCode-<version>-orange-win32-x64.zip" --title "RSCode <version> (Orange VS Code Logo)"
+powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1
+gh release create "v<version>-orange" "dist\rscode.exe" --title "RSCode <version> (Orange VS Code Logo - Windows x64)"
 ```
 
 > **Note for future upstream versions:** If upstream changes the embedded `512×512` PNG size (`397,773`) or letterpress SVG length (`504`), regenerate `assets/vscode-orange-512.png` and `assets/letterpress-vscode.svg` to match the new exact byte lengths detected in `.rdata` before patching.
